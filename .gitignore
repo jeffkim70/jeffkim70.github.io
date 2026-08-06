@@ -1,0 +1,20 @@
+target/
+*.class
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# DFC 런타임 라이브러리(대용량, 반입본에서 복사) — VCS 제외
+dfc-lib/
+dfc-lib-excluded/
+
+# 비밀/환경
+.env
+*.local
+
+# DFC 런타임 생성물(클라이언트 인증서/락) — 소스 아님
+config/dfc.keystore
+documentum/
