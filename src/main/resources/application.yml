@@ -1,6 +1,15 @@
 spring:
   application:
     name: posco-gemini-connector
+  # 외부 config 디렉터리를 덧씌움 (있으면 오버레이, 없으면 무시)
+  config:
+    import: optional:file:./config/
+  # 색인 큐(Oracle) DataSource. 큐 비활성 시엔 미접속(Hikari lazy) — 기동 무해.
+  datasource:
+    url: ${ORACLE_URL:jdbc:oracle:thin:@localhost:1521/XEPDB1}
+    username: ${ORACLE_USERNAME:}
+    password: ${ORACLE_PASSWORD:}
+    driver-class-name: oracle.jdbc.OracleDriver
 
 server:
   port: 8080
@@ -13,16 +22,33 @@ management:
   endpoint:
     health:
       show-details: when-authorized
+  health:
+    # 큐 비활성(골격) 기본값에선 Oracle 미접속이라 DB health 를 끈다 → 골격 health=UP.
+    # 실환경에서 큐를 붙일 땐(connector.queue.enabled=true) 아래를 true 로 켜 DB 도 감시.
+    db:
+      enabled: ${DB_HEALTH_ENABLED:false}
 
-# 커넥터 접속 대상. 비밀번호는 여기 적지 말 것 — 환경변수 DA_PASS 로만 주입.
+# 커넥터 설정. 비밀번호는 여기 적지 말 것 — 환경변수로만 주입.
 connector:
+  # DFC 접속 대상 (비번은 DA_PASS 환경변수)
   dfc:
     docbase: ${DA_DOCBASE:}
     user: ${DA_USER:}
     password: ${DA_PASS:}
     connect-on-startup: false
 
+  # 온프렘 스테이징 디스크(Load 대상). 여기 쓴 파일을 Google이 수거(Pull).
+  staging:
+    dir: ${STAGING_DIR:./staging}
+
+  # 색인 큐 폴링. enabled=false(기본)면 큐 미사용 → Oracle 없이 골격 부팅.
+  queue:
+    enabled: ${QUEUE_ENABLED:false}
+    table: ${QUEUE_TABLE:ECM_INDEX_QUEUE}
+    poll-interval-ms: ${QUEUE_POLL_INTERVAL_MS:30000}
+    batch-size: ${QUEUE_BATCH_SIZE:50}
+
 logging:
   level:
-    co.kits.posco.gemini: INFO
+    com.posco.ecm: INFO
     com.documentum: WARN

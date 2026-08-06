@@ -54,6 +54,18 @@
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
+        <!-- 색인 큐(Oracle) 접근 — JdbcTemplate + @Transactional(원자적 클레임).
+             connector.queue.enabled=true 일 때만 큐 빈이 생성됨(그 전엔 lazy DataSource 로 부팅 무해). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <!-- Oracle JDBC. 버전은 Spring Boot BOM(oracle-database.version)이 관리 -->
+        <dependency>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ojdbc11</artifactId>
+        </dependency>
+
         <!-- DFC: 컴파일 전용(provided). 런타임엔 dfc-lib/ 를 외부 classpath(loader.path)로 공급.
              Spring/Jackson/log4j 등 DFC 번들 오픈소스와 Spring Boot 관리버전 충돌을 막기 위함. -->
         <dependency>
@@ -63,11 +75,6 @@
             <scope>provided</scope>
         </dependency>
 
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <optional>true</optional>
-        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -85,12 +92,6 @@
                     <!-- ZIP 레이아웃 = PropertiesLauncher 사용 → 실행 시 -Dloader.path 로
                          외부 dfc-lib/, config/ 를 클래스패스에 추가 가능 -->
                     <layout>ZIP</layout>
-                    <excludes>
-                        <exclude>
-                            <groupId>org.projectlombok</groupId>
-                            <artifactId>lombok</artifactId>
-                        </exclude>
-                    </excludes>
                 </configuration>
             </plugin>
         </plugins>

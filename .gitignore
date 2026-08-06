@@ -18,3 +18,7 @@ dfc-lib-excluded/
 # DFC 런타임 생성물(클라이언트 인증서/락) — 소스 아님
 config/dfc.keystore
 documentum/
+
+# local toolchain
+.tools/
+
